@@ -1,0 +1,175 @@
+<html>
+<head>
+ <title>230191601042 Quiz</title>
+ <style>
+ body {
+ font-family: Arial, sans-serif;
+ margin: 20px;
+ }
+ .question {
+ margin-bottom: 15px;
+ }
+ .options {
+ margin-left: 20px;
+ }
+ #timer {
+ font-weight: bold;
+ color: red;
+ margin-bottom: 20px;
+ }
+ #result {
+ font-size: 18px;
+ font-weight: bold;
+ margin-top: 20px;
+ }
+ .correct {
+ color: green;
+ font-weight: bold;
+ }
+ .wrong {
+ color: red;
+ font-weight: bold;
+ }
+ button {
+ padding: 8px 16px;
+ font-size: 16px;
+ }
+ </style>
+</head>
+<body>
+ <h2>230191601042 Quiz</h2>
+ <div id="timer">Time left: 60s</div>
+ <form id="quizForm">
+ <div class="question">
+ 1. Who is known as the "God of Cricket"?<br>
+ <div class="options">
+ <input type="radio" name="q1" value="Sachin Tendulkar"> Sachin
+Tendulkar<br>
+ <input type="radio" name="q1" value="Virat Kohli"> Virat Kohli<br>
+ <input type="radio" name="q1" value="MS Dhoni"> MS Dhoni
+ </div>
+ </div>
+ <div class="question">
+ 2. Which country won the first ever Cricket World Cup in 1975?<br>
+ <div class="options">
+ <input type="radio" name="q2" value="West Indies"> West Indies<br>
+ <input type="radio" name="q2" value="India"> India<br>
+ <input type="radio" name="q2" value="Australia"> Australia
+ </div>
+ </div>
+ <div class="question">
+ 3. Who has the highest individual score in ODIs?<br>
+ <div class="options">
+ <input type="radio" name="q3" value="Rohit Sharma"> Rohit
+Sharma<br>
+ <input type="radio" name="q3" value="Chris Gayle"> Chris Gayle<br>
+ <input type="radio" name="q3" value="Martin Guptill"> Martin Guptill
+ </div>
+ </div>
+ <div class="question">
+ 4. Where is the headquarters of the International Cricket Council
+(ICC)?<br>
+ <div class="options">
+ <input type="radio" name="q4" value="Dubai"> Dubai<br>
+ <input type="radio" name="q4" value="London"> London<br>
+ <input type="radio" name="q4" value="Melbourne"> Melbourne
+ </div>
+ </div>
+ <div class="question">
+ 5. Who captained India to its first World Cup win in 1983?<br>
+ <div class="options">
+ <input type="radio" name="q5" value="Kapil Dev"> Kapil Dev<br>
+ <input type="radio" name="q5" value="Sunil Gavaskar"> Sunil
+Gavaskar<br>
+ <input type="radio" name="q5" value="Mohinder Amarnath"> Mohinder
+Amarnath
+ </div>
+ </div>
+ <div class="question">
+ 6. Which bowler has taken the most wickets in Test cricket?<br>
+ <div class="options">
+ <input type="radio" name="q6" value="Muttiah Muralitharan"> Muttiah
+Muralitharan<br>
+ <input type="radio" name="q6" value="Shane Warne"> Shane Warne<br>
+ <input type="radio" name="q6" value="James Anderson"> James
+Anderson
+ </div>
+ </div>
+ <div class="question">
+ 7. How many players are there in a cricket team (on-field)?<br>
+ <div class="options">
+ <input type="radio" name="q7" value="11"> 11<br>
+ <input type="radio" name="q7" value="10"> 10<br>
+ <input type="radio" name="q7" value="12"> 12
+ </div>
+ </div>
+ <div class="question">
+ 8. Which country is called the "Birthplace of Cricket"?<br>
+ <div class="options">
+ <input type="radio" name="q8" value="England"> England<br>
+ <input type="radio" name="q8" value="India"> India<br>
+ <input type="radio" name="q8" value="Australia"> Australia
+ </div>
+ </div>
+ <div class="question">
+ 9. Who hit six sixes in an over in a T20 World Cup match?<br>
+ <div class="options">
+ <input type="radio" name="q9" value="Yuvraj Singh"> Yuvraj Singh<br>
+ <input type="radio" name="q9" value="Kieron Pollard"> Kieron
+Pollard<br>
+ <input type="radio" name="q9" value="Herschelle Gibbs"> Herschelle
+Gibbs
+ </div>
+ </div>
+ <div class="question">
+ 10. Which format of cricket is played with a pink ball?<br>
+ <div class="options">
+ <input type="radio" name="q10" value="Day-Night Test"> Day-Night
+Test<br>
+ <input type="radio" name="q10" value="ODI"> ODI<br>
+ <input type="radio" name="q10" value="T20"> T20
+ </div>
+ </div>
+ <button type="button" onclick="submitQuiz()">Submit</button>
+ </form>
+ <div id="result"></div>
+ <script>
+ let timeLeft = 60;
+ const timerEl = document.getElementById("timer");
+ const countdown = setInterval(() => {
+ timeLeft--;
+ timerEl.textContent = "Time left: " + timeLeft + "s";
+ if (timeLeft <= 0) {
+ clearInterval(countdown);
+ submitQuiz();
+ }
+ }, 1000);
+ const answers = { q1: "Sachin Tendulkar", q2: "West Indies", q3: "Rohit
+Sharma", q4: "Dubai", q5: "Kapil Dev", q6: "Muttiah Muralitharan", q7: "11",
+q8: "England", q9: "Yuvraj Singh", q10: "Day-Night Test" };
+ function submitQuiz() {
+ clearInterval(countdown);
+ let score = 0;
+ const form = document.forms["quizForm"];
+ for (let q in answers) {
+ const selected = form[q].value;
+ const questionDiv = form[q][0].closest(".question");
+ if (selected === answers[q]) {
+ score++;
+ questionDiv.classList.add("correct");
+ } else {
+ questionDiv.classList.add("wrong");
+ const ans = document.createElement("div");
+ ans.textContent = "Correct answer: " + answers[q];
+ ans.style.color = "green";
+ questionDiv.appendChild(ans);
+ }
+ }
+ document.getElementById("result").textContent = "Your Score: " + score +
+"/10";
+ const inputs = form.querySelectorAll("input");
+ inputs.forEach(input => input.disabled = true);
+ }
+ </script>
+</body>
+</html>

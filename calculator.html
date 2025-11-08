@@ -1,0 +1,81 @@
+<html>
+<head>
+<title>230191601042 calculator</title>
+<style>
+body {
+font-family: 'Segoe UI', sans-serif;
+background-color: #1a1a2e;
+display: flex;
+justify-content: center;
+align-items: center;
+height: 100vh;
+margin: 0;
+}
+.calculator {
+background-color: #2f3640;
+padding: 20px;
+border-radius: 12px;
+width: 260px;
+box-shadow:0 0 20px rgba(0,0,0,0.6);
+}
+.display {
+width: 100%;
+height: 50px;
+font-size: 24px;
+padding: 10px;
+text-align: right;
+background-color: #000;
+color: #201641;
+border: none;
+border-radius: 6px;
+margin-bottom: 15px;
+}
+.buttons {
+display: grid;
+grid-template-columns: repeat(4,1fr);
+gap: 10px;
+}
+.buttons button {
+padding: 15px;
+font-size: 16px;
+border: none;
+border-radius: 6px;
+color: white;
+background-color: #000000;
+font-family: 'Segoe UI', sans-serif;
+}
+.operator {
+background-color: #d35400 !important;
+}
+.equal {
+grid-column: span 4;
+background-color: #fc1e0e !important;
+}
+</style>
+</head>
+<body>
+<div class="calculator">
+<input type="text" class="display" placeholder="0"
+disabled>
+<div class="buttons">
+<button>7</button>
+<button>8</button>
+<button>9</button>
+<button class="operator">/</button>
+<button>4</button>
+<button>5</button>
+<button>6</button>
+<button class="operator">x</button>
+<button>1</button>
+<button>2</button>
+<button>3</button>
+<button class="operator">-</button>
+<button>0</button>
+<button class="decimal">.</button>
+<button class="clear">C</button>
+<button class="operator">+</button>
+<button class="equal">=</button>
+</div>
+</div>
+</body>
+</html>

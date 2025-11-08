@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Map with iframe (No JS)</title>
+  <style>
+    body {
+      padding: 100px;
+      background-color: grey;
+      text-align: center;
+      font-family: Arial, sans-serif;
+    }
+    #map_container {
+      position: relative;
+      display: inline-block;
+    }
+    .map_pointer {
+      position: absolute;
+      transform: translate(-50%, -100%);
+      font-size: 30px;
+      cursor: pointer;
+      user-select: none;
+    }
+    #Meenambakkam_pointer {
+      top: 532px;
+      left: 281px;
+    }
+    #Pammal_pointer {
+      top: 555px;
+      left: 197px;
+    }
+    #Pallavaram_pointer {
+      top: 592px;
+      left: 221px;
+    }
+    #Chromepet_pointer {
+      top: 576px;
+      left: 250px;
+    }
+    iframe {
+      margin-top: 30px;
+      width: 80vw;
+      height: 500px;
+      border: 3px solid #444;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div id="map_container">
+    <img src="map.jpg" usemap="#workmap" alt="Map" />
+    
+    <a href="https://en.wikipedia.org/wiki/Meenambakkam_railway_station" id="Meenambakkam_pointer" class="map_pointer" title="Meenambakkam Railway Station" target="infoFrame">📍</a>
+    <a href="https://en.wikipedia.org/wiki/Pammal" id="Pammal_pointer" class="map_pointer" title="Pammal" target="infoFrame">📍</a>
+    <a href="https://en.wikipedia.org/wiki/Pallavaram" id="Pallavaram_pointer" class="map_pointer" title="Pallavaram" target="infoFrame">📍</a>
+    <a href="https://en.wikipedia.org/wiki/Chromepet" id="Chromepet_pointer" class="map_pointer" title="Chromepet" target="infoFrame">📍</a>
+
+
+    <map name="workmap">
+      <area shape="circle" coords="281,532,10" href="https://en.wikipedia.org/wiki/Meenambakkam_railway_station" alt="Meenambakkam" target="infoFrame">
+      <area shape="circle" coords="197,555,10" href="https://en.wikipedia.org/wiki/Pammal" alt="Pammal" target="infoFrame">
+      <area shape="circle" coords="221,592" href="https://en.wikipedia.org/wiki/Pallavaram" alt="Pallavaram" target="infoFrame">
+      <area shape="rect" coords="250,576" href="https://en.wikipedia.org/wiki/Chromepet" alt="Chromepet" target="infoFrame">
+
+    </map>
+  </div>
+
+  <iframe id="infoFrame" name="infoFrame" src="" frameborder="0" title="Information Frame"></iframe>
+</body>
+</html>

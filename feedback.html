@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+ <title>230191601042 Online Feedback Form</title>
+ <style>
+ body {
+ font-family: Arial, sans-serif;
+ background: #cec6c6;
+ display: flex;
+ justify-content: center;
+ align-items: flex-start;
+ min-height: 100vh;
+ margin: 0;
+ padding: 20px;
+ }
+ .container {
+ background: #fff;
+ padding: 20px;
+ border-radius: 16px;
+ width: 400px;
+ box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+ }
+ form {
+ display: flex;
+ flex-direction: column;
+ }
+ input, select, textarea, button {
+ margin-bottom: 12px;
+ padding: 8px;
+ border-radius: 8px;
+ border: 1px solid #ccc;
+ }
+ textarea {
+ resize: vertical;
+ min-height: 80px;
+ }
+ .rating {
+ display: flex;
+ justify-content: space-between;
+ margin-bottom: 12px;
+ }
+ .rating label {
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ font-size: 14px;
+ }
+ button {
+ cursor: pointer;
+ font-weight: bold;
+ background: #4CAF50;
+ color: white;
+ border: none;
+ transition: 0.3s;
+ }
+ button:hover {
+ background: #45a049;
+ }
+ </style>
+</head>
+<body>
+ <div class="container">
+ <h1>Feedback Form</h1>
+ <form id="feedbackForm">
+
+ <label>Full Name:</label>
+ <input type="text" required>
+ <label>Email:</label>
+ <input type="email" required>
+ <label>How did you find us?</label>
+ <select required>
+ <option value="">-- Select --</option>
+ <option>Friend / Colleague</option>
+ <option>Social Media</option>
+ <option>Search Engine</option>
+ <option>Advertisement</option>
+ <option>Other</option>
+ </select>
+ <label>Rate our service:</label>
+ <div class="rating">
+ <label><input type="radio" name="rating" value="1" required>
+1</label>
+ <label><input type="radio" name="rating" value="2"> 2</label>
+ <label><input type="radio" name="rating" value="3"> 3</label>
+ <label><input type="radio" name="rating" value="4"> 4</label>
+ <label><input type="radio" name="rating" value="5"> 5</label>
+ </div>
+ <label>What did you like most?</label>
+ <label><input type="checkbox" name="like" value="Website">
+Website</label>
+ <label><input type="checkbox" name="like" value="Service">
+Service</label>
+ <label><input type="checkbox" name="like" value="Support">
+Support</label>
+ <label><input type="checkbox" name="like" value="Ease of Use">
+Ease of Use</label>
+ <label>Suggestions / Comments:</label>
+ <textarea placeholder="Write your feedback here..."
+required></textarea>
+ <button type="submit">SUBMIT FEEDBACK</button>
+ </form>
+ </div>
+ <script>
+ const form = document.getElementById("feedbackForm");
+ form.addEventListener("submit", (e) => {
+ e.preventDefault();
+ alert("Thank you for your feedback!");
+ });
+ </script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<html>
+<head>
+ <title>230191601042 Job Application Form</title>
+ <style>
+ body {
+ font-family: Arial, sans-serif;
+ background: #cec6c6;
+ display: flex;
+ justify-content: center;
+ align-items: flex-start;
+ min-height: 100vh;
+ margin: 0;
+ padding: 20px;
+}
+.container {
+ background: #fff;
+ padding: 20px;
+ border-radius: 16px;
+ width: 400px;
+ box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+ form {
+ display: flex;
+ flex-direction: column;
+ }
+ input, select, textarea, button {
+ margin-bottom: 12px;
+ padding: 8px;
+ border-radius: 8px;
+ border: 1px solid #ccc;
+ }
+ button {
+ cursor: pointer;
+ font-weight: bold;
+ }
+ </style>
+</head>
+<body>
+ <div class="container">
+ <h1>Job Application Form</h1>
+ <form id="jobForm">
+ <label>Full Name:</label>
+ <input type="text" required>
+ <label>Email:</label>
+ <input type="email" required>
+ <label>Date of Birth:</label>
+ <input type="date" id="dob" min="1970-01-01" max="2009-12-31"
+required>
+ <label>Age:</label>
+ <input type="number" id="age" min="16" max="60" required>
+ <label>Years of Experience:</label>
+ <input type="number" min="0" max="50" required>
+ <label>Expertise:</label>
+ <label><input type="checkbox" name="expertise" value="Python">
+Python</label>
+ <label><input type="checkbox" name="expertise"
+value="JavaScript"> JavaScript</label>
+ <label><input type="checkbox" name="expertise" value="HTML">
+HTML</label>
+ <label><input type="checkbox" name="expertise" value="Backend
+Development"> Backend Development</label>
+ <label>Select a position:</label>
+ <select required>
+ <option>Web Developer</option>
+ <option>AI Engineer</option>
+ <option>IT Scientist</option>
+ </select>
+ <label>Choose your work time:</label>
+ <label><input type="radio" name="availability"> Full-Time</label>
+ <label><input type="radio" name="availability"> Part-Time</label>
+ <label><input type="radio" name="availability"> Online</label>
+ <label>Why do you want this job?</label>
+ <textarea required></textarea>
+ <button type="submit">SUBMIT</button>
+ </form>
+ </div>
+ <script>
+ const dobInput = document.getElementById("dob");
+ const ageInput = document.getElementById("age");
+ const form = document.getElementById("jobForm");
+ // Auto-fill age when DOB is selected
+ dobInput.addEventListener("change", () => {
+ const dob = new Date(dobInput.value);
+ const today = new Date();
+ let age = today.getFullYear() - dob.getFullYear();
+ const m = today.getMonth() - dob.getMonth();
+ if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) {
+ age--;
+ }
+ ageInput.value = age;
+ });
+ // Validate on submit
+ form.addEventListener("submit", (e) => {
+ const dob = new Date(dobInput.value);
+ const today = new Date();
+ let age = today.getFullYear() - dob.getFullYear();
+ const m = today.getMonth() - dob.getMonth();
+ if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) {
+ age--;
+ }
+ if (age < 16) {
+ e.preventDefault();
+ alert("Applicant must be at least 16 years old.");
+ } else {
+ e.preventDefault();
+ alert("Form submitted successfully!");
+ }
+ });
+ </script>
+</body>
+</html>

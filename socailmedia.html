@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+<head>
+ <title>230191601042 social media</title>
+ <style>
+ body {
+ margin: 0;
+ font-family: sans-serif;
+ background: #15202b;
+ color: #fff;
+ }
+ header {
+ background: #192734;
+ padding: 10px;
+ text-align: center;
+ position: sticky;
+ top: 0;
+ }
+ header h1 {
+ margin: 0;
+ font-size: 22px;
+ }
+ main {
+ max-width: 600px;
+ margin: 20px auto;
+ }
+ .login-box {
+ background: #192734;
+ padding: 20px;
+ border-radius: 10px;
+ margin-bottom: 20px;
+ text-align: center;
+ }
+ .login-box input {
+ width:90%;
+ padding:10px;
+ margin:8px 0;
+ border-radius:8px;
+ border:none;
+ background:#15202b;
+ color:#fff;
+ }
+ .btn {
+ background:#1d9bf0;
+ border:none;
+ color:#fff;
+ padding:10px 20px;
+ border-radius:20px;
+ cursor:pointer;
+ }
+ .profile {
+ display:flex;
+ align-items:center;
+ gap:10px;
+ margin-bottom:20px;
+ }
+ .profile img {
+ width:60px;
+ height:60px;
+ border-radius:50%;
+ }
+ .profile-info strong {
+ display:block;
+ font-size:16px;
+ }
+ .profile-info span {
+ color:#8899a6;
+ font-size:14px;
+ }
+ .tweet-box {
+ background:#192734;
+ padding:10px;
+ border-radius:10px;
+ margin-bottom:20px;
+ }
+ textarea {
+ width:100%;
+ background:#15202b;
+ border:none;
+ color:#fff;
+ resize:none;
+ padding:8px;
+ border-radius:8px;
+ }
+ .tweet {
+ display:flex;
+ gap:10px;
+ background:#192734;
+ padding:10px;
+ border-radius:10px;
+ margin-bottom:10px;
+ }
+ .tweet img {
+ width:48px;
+ height:48px;
+ border-radius:50%;
+ }
+ .tweet-content { flex:1; }
+ .tweet-content strong { display:block; }
+ .tweet-content span {
+ color:#8899a6;
+ font-size:12px;
+ }
+ .post-image {
+ width: 100%;
+ max-width: 400px;
+ border-radius: 12px;
+ margin-top: 10px;
+ }
+ #time {
+ margin-top: 15px;
+ font-size: 18px;
+ color: #1d9bf0;
+ }
+ </style>
+</head>
+<body>
+ <header>
+ <h1>RO's Twitter</h1>
+ <div id="time"></div>
+ </header>
+ <main>
+ <section class="login-box">
+ <h2>Login</h2>
+ <input type="text" placeholder="Username"/>
+ <input type="password" placeholder="Password"/>
+ <br>
+ <button class="btn">Login</button>
+ </section>
+ <section class="profile">
+ <img src="C:/Users/Rohan/Pictures/profile.jpg" alt="Profile picture">
+ <div class="profile-info">
+ <strong>A Rohan</strong>
+ <span>@__rohan_43__</span>
+ </div>
+ </section>
+ <section class="tweet-box">
+ <textarea rows="3" placeholder="What's happening"></textarea>
+ <br>
+ <button class="btn">Tweet</button>
+ </section>
+ <section id="feed">
+ <div class="tweet">
+ <img src="vishal.jpg" alt="Profile picture">
+ <div class="tweet-content">
+ <strong>S V Vishal <span>@ix_vishal</span></strong>
+ I am trying to be perfect!!!
+ </div>
+ </div>
+ <div class="tweet">
+ <img src="lakshwin.jpg" alt="Profile pic">
+ <div class="tweet-content">
+ <strong>Lakshwin <span>@lakshwin.kr</span></strong>
+ LEO>>>Coolie!!!
+ </div>
+ </div>
+ <!-- Dhoni's post with changing picture -->
+ <div class="tweet">
+ <img src="1.jpg" alt="Profile Pic">
+ <div class="tweet-content">
+ <strong>M S Dhoni <span>@mahi7781 · now</span></strong>
+ <img id="dhoniPost" class="post-image" src="" alt="Dhoni Post">
+ </div>
+ </div>
+ </section>
+ </main>
+ <script>
+ // Time update every second
+ function updateTime() {
+ var now = new Date();
+ document.getElementById('time').innerHTML =
+now.toLocaleTimeString();
+ }
+ setInterval(updateTime, 1000);
+ window.onload = updateTime;
+ // Slideshow of 5 images for Dhoni's post
+ var images = [
+ "csk1.jpg",
+ "csk2.jpg",
+ "csk3.jpg",
+ "csk4.jpg",
+ "csk5.jpg"
+ ];
+ var index = 0;
+ var postImage = document.getElementById("dhoniPost");
+ function changeImage() {
+ postImage.src = images[index];
+ index = (index + 1) % images.length;
+ }
+ setInterval(changeImage, 5000); // change every 5 seconds
+ changeImage(); // show first image immediately
+ </script>
+</body>
+</html>

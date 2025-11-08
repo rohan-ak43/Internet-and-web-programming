@@ -1,0 +1,36 @@
+<html>
+<head>
+<title>230191601042 map</title>
+</head>
+<style>
+.hotspot {
+display: none;
+}
+.hotspot:target {
+display: block;
+}
+</style>
+<body>
+<h1>The map and area elements with iframe</h1>
+<p>Click on hotspots</p>
+<iframe src="https://www.mapsofindia.com/" width="600" height="400"
+style="border></iframe>
+<img src="C:\Users\student\Downloads\india.jpg" alt="Workplace"
+usemap="#workmap" width="209" height="242">
+<map name="workmap">
+<area shape="rect" coords="83,41,57,63" alt="delhi" href="#delhi">
+<area shape="rect" coords="149,129,124,83" alt="Calcutta"
+href="#Calcutta">
+<area shape="rect" coords="89,184,56,226" alt="tamilnadu"
+href="#tamilnadu">
+<div id="delhi" class="hotspot">
+<h3> Capital of India</h3>
+</div>
+<div id="Calcutta" class="hotspot">
+<h3>Kolkata is in West Bengal</h3>
+</div>
+<div id="tamilnadu" class="hotspot">
+<h3> Capital of Tamil Nadu</h3>
+</map>
+</body>
+</html>
